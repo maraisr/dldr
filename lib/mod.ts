@@ -66,7 +66,7 @@ let batchContainer = new WeakMap<LoadFn<any, any>, Batch<any, any>>();
  * }
  *
  * function load_query(query: string, variables: object) {
- *   // where request_id returns a string of the operation_id and possible `jsr:@mr/object-identity` identity`
+ *   // where request_id returns a string of the operation_id and possible `object-identity` identity
  *   return load(loader, { query, variables }, request_id(query, variables));
  * }
  *
@@ -86,12 +86,13 @@ export function load<T, K = string>(
 	let ids: string[], keys: K[], tasks: Task<T>[];
 
 	if (!batch) {
-		batchContainer.set(loadFn, batch = [ids = [], keys = [], tasks = []]);
+		batchContainer.set(loadFn, (batch = [(ids = []), (keys = []), (tasks = [])]));
 
 		// Once we know we have a fresh batch, we schedule this batch to run after
 		// all currently queued microtasks.
 		queueMicrotask(function () {
-			let tmp, i = 0;
+			let tmp,
+				i = 0;
 
 			// As soon as we start processing this batch, we need to delete this
 			// batch from our container. This is because we want to ensure that

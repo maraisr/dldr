@@ -31,7 +31,7 @@
 
 import { identify } from 'object-identity';
 
-import * as dldr from 'dldr';
+import * as dldr from './mod.ts';
 
 export type MapLike<K, V> = {
 	get(key: K): V | undefined;
@@ -54,7 +54,7 @@ export function load<T, K = string>(
 	identity: string = typeof key === 'string' ? key : identify(key),
 ): Promise<T> {
 	cache ||= container.get(loadFn);
-	if (!cache) container.set(loadFn, cache = new Map());
+	if (!cache) container.set(loadFn, (cache = new Map()));
 
 	let hit = cache.get(identity);
 	if (hit) return hit;

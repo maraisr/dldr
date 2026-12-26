@@ -24,8 +24,9 @@ This is free to use software, but if you do like it, consider supporting me ❤�
 
 ## ⚙️ Install
 
-- **npm** — available as [`dldr`](https://www.npmjs.com/package/dldr)
-- **JSR** — available as [`@mr/dataloader`](https://jsr.io/@mr/dataloader)
+```sh
+npm add dldr
+```
 
 ## 🚀 Usage
 
@@ -203,6 +204,53 @@ const loadUser = load.bind(null, getUsers, new LRU(100));
 ```
 
 </details>
+
+## 💨 Benchmark
+
+- **single** a single key.
+- **unique** a handful of distinct keys.
+- **duplicates** a handful of keys, each requested twice.
+- **many** hundreds of distinct keys in a single tick.
+
+<!-- BEGIN BENCHMARK -->
+
+```
+✔ single      2,727,542 ops/sec
+✔ unique      1,600,868 ops/sec
+✔ duplicates  1,400,603 ops/sec
+✔ many           12,903 ops/sec
+```
+
+<details><summary>All candidates</summary>
+
+```diff
+single
++ ✔ dldr                   2,727,542 ops/sec
+  ✔ dldr/cache             2,365,959 ops/sec  1.15x
+  ✔ dataloader (no cache)  2,376,787 ops/sec  1.15x
+  ✔ dataloader (cache)     2,143,312 ops/sec  1.27x
+
+unique
++ ✔ dldr                   1,600,868 ops/sec
+  ✔ dldr/cache             1,252,579 ops/sec  1.28x
+  ✔ dataloader (no cache)  1,112,460 ops/sec  1.44x
+  ✔ dataloader (cache)     1,058,287 ops/sec  1.51x
+
+duplicates
++ ✔ dldr                   1,400,603 ops/sec
+  ✔ dldr/cache             1,225,466 ops/sec  1.14x
+  ✔ dataloader (no cache)    966,663 ops/sec  1.45x
+  ✔ dataloader (cache)       825,609 ops/sec  1.70x
+
+many
+  ✔ dldr                   12,903 ops/sec
+  ✔ dldr/cache              3,924 ops/sec  3.29x
++ ✔ dataloader (no cache)  49,537 ops/sec  0.26x
+  ✔ dataloader (cache)     25,931 ops/sec  0.50x
+```
+
+</details>
+<!-- END BENCHMARK -->
 
 ## License
 

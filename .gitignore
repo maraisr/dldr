@@ -1,4 +1,11 @@
 .DS_Store
 node_modules
-/coverage
-/npm
+/.publish
+/index.js
+/index.cjs
+/index.d.ts
+/index.d.cts
+/cache.js
+/cache.cjs
+/cache.d.ts
+/cache.d.cts

@@ -1,27 +1,73 @@
 {
 	"name": "dldr",
 	"version": "0.0.12",
+	"description": "A tiny utility for batching and caching operations",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/maraisr/dldr.git"
 	},
-	"description": "A tiny utility for batching and caching operations",
 	"license": "MIT",
 	"author": "Marais Rossouw <me@marais.dev> (https://marais.io)",
 	"type": "module",
+	"packageManager": "pnpm@12.31.0",
+	"scripts": {
+		"build": "tsdown",
+		"test": "node --test",
+		"typecheck": "tsc",
+		"bench": "node --expose-gc lib/mod.bench.ts",
+		"fmt": "tidy up lib scripts .github *.config.ts *.json",
+		"check": "tsc && tidy check lib scripts .github *.config.ts *.json"
+	},
 	"sideEffects": false,
+	"files": [
+		"index.js",
+		"index.cjs",
+		"index.d.ts",
+		"index.d.cts",
+		"cache.js",
+		"cache.cjs",
+		"cache.d.ts",
+		"cache.d.cts",
+		"license",
+		"readme.md"
+	],
+	"main": "./index.cjs",
+	"module": "./index.js",
+	"types": "./index.d.ts",
 	"exports": {
 		".": {
-			"types": "./index.d.ts",
-			"import": "./index.js"
+			"import": {
+				"types": "./index.d.ts",
+				"default": "./index.js"
+			},
+			"require": {
+				"types": "./index.d.cts",
+				"default": "./index.cjs"
+			}
 		},
 		"./cache": {
-			"types": "./cache.d.ts",
-			"import": "./cache.js"
+			"import": {
+				"types": "./cache.d.ts",
+				"default": "./cache.js"
+			},
+			"require": {
+				"types": "./cache.d.cts",
+				"default": "./cache.cjs"
+			}
 		},
 		"./package.json": "./package.json"
 	},
 	"dependencies": {
-		"object-identity": "^0.2"
+		"object-identity": "^0.2.3"
+	},
+	"devDependencies": {
+		"@marais/tsconfig": "0.0.5",
+		"@types/node": "24.19.1",
+		"clean-publish": "7.1.0",
+		"dataloader": "2.2.3",
+		"mitata": "1.0.34",
+		"tidy": "gh-release:lukeed/tidy@2.2.3",
+		"tsdown": "0.23.0",
+		"typescript": "7.0.2"
 	}
 }
