@@ -99,7 +99,14 @@ export function load<T, K = string>(
 			// any new requests for this batch will be added to a new batch.
 			batchContainer.delete(loadFn);
 
-			loadFn(keys).then(function (values) {
+			let result;
+			try {
+				result = loadFn(keys);
+			} catch (error) {
+				return reject(error);
+			}
+
+			result.then(function (values) {
 				if (values.length !== tasks.length) {
 					return reject(new TypeError('same length mismatch'));
 				}
@@ -111,7 +118,7 @@ export function load<T, K = string>(
 				);
 			}, reject);
 
-			function reject(error: Error) {
+			function reject(error: unknown) {
 				for (; (tmp = tasks[i++]); tmp.r(error));
 			}
 		});
@@ -164,7 +171,7 @@ type Task<T> = {
 	/** resolve */
 	s(v: T): void;
 	/** reject */
-	r(e: Error): void;
+	r(e: unknown): void;
 };
 
 type Batch<T, K> = [ids: string[], keys: K[], tasks: Task<T>[]];

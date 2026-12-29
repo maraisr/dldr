@@ -221,6 +221,24 @@ test("errors :: reject all load's promises if loader throws", async () => {
 	assert.ok(items[2].error instanceof Error);
 });
 
+test('errors :: synchronous throws reject the whole batch', { timeout: 1000 }, async () => {
+	const error = new Error('invalid key');
+	const loader = mock.fn((keys: string[]) => {
+		if (keys.includes('bad')) throw error;
+		return Promise.resolve(keys);
+	});
+
+	const items = await Promise.all([
+		safeThrow(dldr.load(loader, 'a')),
+		safeThrow(dldr.load(loader, 'bad')),
+	]);
+
+	assert.equal(loader.mock.callCount(), 1);
+	assert.equal(items[0].error, error);
+	assert.equal(items[1].error, error);
+	assert.equal(await dldr.load(loader, 'a'), 'a');
+});
+
 test('errors :: throw if values length mismatch', async () => {
 	const loader = mock.fn(async (keys: string[]) => keys.slice(0, 1));
 

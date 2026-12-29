@@ -26,6 +26,20 @@ test('should work with default cache', async () => {
 	assert.deepEqual(items[2], 'c');
 });
 
+test('should evict a cached promise on synchronous throws', { timeout: 1000 }, async () => {
+	const cache = new Map<string, Promise<string>>();
+	let attempts = 0;
+	const loader = (keys: string[]) => {
+		if (++attempts === 1) throw new Error('first attempt');
+		return Promise.resolve(keys);
+	};
+
+	await assert.rejects(dldr.load(loader, cache, 'a'), /first attempt/);
+	assert.equal(cache.size, 0);
+	assert.equal(await dldr.load(loader, cache, 'a'), 'a');
+	assert.equal(attempts, 2);
+});
+
 test('should work for passed tests', async () => {
 	const loader = mock.fn((keys: string[]) => Promise.resolve(keys));
 
